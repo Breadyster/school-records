@@ -35,3 +35,23 @@ CREATE TABLE TEACHER (
 ‎    MiddleName VARCHAR(50),
 ‎    LastName VARCHAR(50) NOT NULL
 ‎);
+
+‎CREATE TABLE ADMIN (
+‎    AdminID INT PRIMARY KEY AUTO_INCREMENT,
+‎    AdminName VARCHAR(100) NOT NULL,
+‎    FirstName VARCHAR(50) NOT NULL,
+‎    MiddleName VARCHAR(50),
+‎    LastName VARCHAR(50) NOT NULL,
+‎    Username VARCHAR(50) UNIQUE NOT NULL,
+‎    Password VARCHAR(255) NOT NULL,
+‎    ContactNumber VARCHAR(15),
+‎    EmailAddress VARCHAR(100) UNIQUE,
+‎    Sex ENUM('Male', 'Female', 'Other'),
+‎    Position VARCHAR(100),
+‎    Department VARCHAR(50),
+‎    AddressBarangay VARCHAR(100),
+‎    AddressMunicipality VARCHAR(100),
+‎    AddressProvince VARCHAR(100),
+‎    AddressPostalCode VARCHAR(10),
+‎    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+‎);
