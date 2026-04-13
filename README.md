@@ -55,3 +55,18 @@ CREATE TABLE TEACHER (
 ‎    AddressPostalCode VARCHAR(10),
 ‎    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ‎);
+
+‎CREATE TABLE ACADEMIC_RECORD (
+‎    AcademicRecordID INT PRIMARY KEY AUTO_INCREMENT,
+‎    StudentID INT,
+‎    SubjectCode VARCHAR(20),
+‎    SubjectName VARCHAR(100),
+‎    PrelimGrade DECIMAL(4,2) CHECK (PrelimGrade >= 0 AND PrelimGrade <= 100),
+‎    MidtermGrade DECIMAL(4,2) CHECK (MidtermGrade >= 0 AND MidtermGrade <= 100),
+‎    FinalGrade DECIMAL(4,2) CHECK (FinalGrade >= 0 AND FinalGrade <= 100),
+‎    Semester VARCHAR(10) CHECK (Semester IN ('1st', '2nd')),
+‎    SchoolYear VARCHAR(20),
+‎    TeacherName VARCHAR(100),
+‎    FOREIGN KEY (StudentID) REFERENCES STUDENT(StudentID) ON DELETE CASCADE,
+‎    FOREIGN KEY (SubjectCode) REFERENCES SUBJECT(SubjectCode)
+‎);
