@@ -20,6 +20,13 @@
     EnrollmentStatus ENUM('Enrolled', 'Dropped', 'Transferred', 'Graduated') DEFAULT 'Enrolled',
     SchoolYear VARCHAR(20) NOT NULL
 );
+‎CREATE TABLE SUBJECT (
+‎    SubjectID INT PRIMARY KEY AUTO_INCREMENT,
+‎    SubjectName VARCHAR(100) NOT NULL,
+‎    Units DECIMAL(3,1) CHECK (Units > 0),
+‎    Department VARCHAR(50),
+‎    SubjectCode VARCHAR(20) UNIQUE NOT NULL
+‎);
 
 CREATE TABLE TEACHER (
 ‎    TeacherID INT PRIMARY KEY AUTO_INCREMENT,
